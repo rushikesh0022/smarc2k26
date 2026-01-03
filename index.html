@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Southern Medicos Annual Research Conference</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EF4444", // Reddish pink from the image
+                        secondary: "#1F2937", // Dark gray/blue
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1F2937",
+                        "dark-blue": "#1e293b", 
+                        "dark-accent": "#334155"
+                    },
+                    fontFamily: {
+                        display: ["Montserrat", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #EF4444, #EC4899);
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* FAQ Smooth Animations */
+        details {
+            transition: all 0.3s ease-in-out;
+        }
+        details summary {
+            transition: all 0.3s ease-in-out;
+        }
+        details summary .material-icons {
+            transition: transform 0.3s ease-in-out;
+        }
+        details[open] summary .material-icons {
+            transform: rotate(180deg);
+        }
+        details p {
+            animation: fadeInDown 0.3s ease-in-out;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Speaker Hover Animations */
+        .speaker-overlay {
+            transition: all 0.4s ease-in-out;
+        }
+        .speaker-name {
+            transition: all 0.4s ease-in-out;
+        }
+        .speaker-designation {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .group:hover .speaker-overlay {
+            background: rgba(0, 0, 0, 0.85);
+        }
+        .group:hover .speaker-name {
+            transform: translateY(-8px);
+        }
+        .group:hover .speaker-designation {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 100px;
+            margin-top: 0.5rem;
+        }
+        /* Tab Content Transitions */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.hidden {
+            display: none;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Button Hover Animation */
+        button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease-in-out;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+        }
+        
+        /* Video Modal Styles */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease-out;
+            backdrop-filter: blur(5px);
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .video-modal-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+        }
+        
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: black;
+            border-radius: 8px;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease-out;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .video-modal-close {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+        }
+        
+        .video-modal-close:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-body antialiased transition-colors duration-300">
+<nav class="fixed w-full z-50 bg-dark-blue/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-700">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<div class="bg-white p-1 rounded">
+<a href="#" class="text-primary font-bold font-display text-lg px-1 cursor-pointer">SMARC 2K25</a>
+</div>
+</div>
+<div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<a class="hover:text-primary transition-colors" href="#about">About</a>
+<a class="hover:text-primary transition-colors" href="#speakers">Speakers</a>
+<a class="hover:text-primary transition-colors" href="#schedule">Schedule</a>
+<a class="hover:text-primary transition-colors" href="#venue">Venue</a>
+<a class="hover:text-primary transition-colors" href="#gallery">Gallery</a>
+<a class="hover:text-primary transition-colors" href="#sponsors">Sponsors</a>
+<a class="hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<a class="bg-primary hover:bg-red-600 text-white px-5 py-2 rounded-full font-medium text-sm transition-transform hover:scale-105" href="#register">
+                Register Now
+            </a>
+</div>
+</nav>
+<header class="relative bg-dark-blue dark:bg-black text-white pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=2850&amp;q=80')] bg-cover bg-center"></div>
+<div class="container mx-auto px-6 text-center relative z-10">
+<h2 class="text-xl md:text-2xl font-medium mb-2 tracking-wide text-gray-300">SOUTHERN MEDICOS</h2>
+<h1 class="text-4xl md:text-6xl font-display font-extrabold mb-6 leading-tight">
+<span class="text-primary">ANNUAL RESEARCH</span> CONFERENCE
+            </h1>
+<p class="text-lg md:text-xl text-gray-400 mb-8 font-light">19-21 June | KIMS, Amalapuram</p>
+<div class="flex flex-col items-center justify-center space-y-6">
+<button class="w-16 h-16 bg-primary rounded-full flex items-center justify-center hover:bg-red-600 transition-transform hover:scale-110 shadow-lg shadow-primary/30 animate-pulse" onclick="openVideoModal()">
+<span class="material-icons text-white text-3xl">play_arrow</span>
+</button>
+<a class="border border-gray-500 hover:border-white text-gray-300 hover:text-white px-8 py-2 rounded-full text-sm transition-colors uppercase tracking-wider" href="#about">
+                    About The Event
+                </a>
+</div>
+</div>
+</header>
+<section class="bg-dark-accent dark:bg-gray-900 text-white py-16 md:py-20 border-t border-gray-700" id="about">
+<div class="container mx-auto px-6 max-w-6xl">
+<div class="grid md:grid-cols-3 gap-12 md:gap-16">
+<div class="space-y-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1 h-8 bg-primary"></div>
+<h3 class="font-display font-bold text-xl text-white">About The Event</h3>
+</div>
+<p class="text-gray-300 leading-relaxed text-sm pl-4">
+                    The Southern Medicos Annual Research Conference is a comprehensive event that brings together medical professionals, researchers, and students to share knowledge, showcase innovations, and collaborate on the latest advancements in the medical field.
+                </p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1 h-8 bg-primary"></div>
+<h3 class="font-display font-bold text-xl text-white uppercase">Where</h3>
+</div>
+<div class="pl-4 space-y-2">
+<p class="text-gray-200 text-base font-medium">KIMS, Amalapuram</p>
+<a href="https://www.google.com/maps/search/KIMS,+Amalapuram/@16.5909909,82.0231943,18z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank"class="text-primary hover:text-red-400 text-xs font-medium transition-colors inline-flex items-center gap-1">
+<span>Find us on Google Maps</span>
+<span class="material-icons text-xs">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1 h-8 bg-primary"></div>
+<h3 class="font-display font-bold text-xl text-white uppercase">When</h3>
+</div>
+<div class="pl-4 space-y-1">
+<p class="text-gray-300 text-sm">Thursday to Saturday</p>
+<p class="text-primary text-lg font-semibold">19-21 June, 2025</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-background-light dark:bg-background-dark" id="speakers">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Event Speakers</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Here are some of our speakers</p>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+<div class="bg-black rounded-lg overflow-hidden group shadow-lg">
+<div class="relative aspect-square overflow-hidden">
+<img alt="Speaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVFYglc_HXP3jNV394lT_hNCYoYptU-ty2emJm6oUnHPJfe7hEtdPCuZy47-YPkA2mCCXqzholye4-ZBu8FgeWJqi9nVoREa07z7cFmr7af8I7k1xHV66O1R1xm16wE0wiyyvb24HaLJteZqKsZvvJg6O4Roiptjy-JDA7feQVBDs-1kFTUJm29KDsoO0CEfGTZ09GaLfO4IhqfhDf9fNJMN1wwX2YV7yGBLnerwzhJ5A3pCUB5_XeyvEIcql-9rn6K9JjXRStj9w"/>
+<div class="absolute bottom-0 w-full speaker-overlay bg-black/70 backdrop-blur-sm p-3 text-center border-t border-gray-800">
+<h4 class="speaker-name text-white font-semibold text-sm md:text-base">Dr K.V.V Satyanarayana Raju</h4>
+<p class="speaker-designation text-primary text-xs font-medium">Chairman and Founder, Chaitanya group</p>
+</div>
+</div>
+</div>
+<div class="bg-black rounded-lg overflow-hidden group shadow-lg">
+<div class="relative aspect-square overflow-hidden">
+<img alt="Speaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvS1U3qbIPhGR5HiYSH-aQeSFqljbuAKSOqo5UVvXS3pJj0K6xW_UDP8zNtVcflaw9gSyaa4PssRB4VvQGYU6ZY7XUHktJMzp-0fG6WclnnPdVOCItOpwG5ZzNKTF055bRmCm9FF19TDgn8kyyDmX00jsPbb_zfZHp68OslNHmvkcQWn49GyEzdVq5Jpj4ppU7WvrQxqqCBzksnBIXEmoFtiirzC8h_gsk6tPUd6naxUd4zhPEGBkoJ1HMnDOvyueRLl3OEzoWzyo"/>
+<div class="absolute bottom-0 w-full speaker-overlay bg-black/70 backdrop-blur-sm p-3 text-center border-t border-gray-800">
+<h4 class="speaker-name text-white font-semibold text-sm md:text-base">K.Ravi Kiran Varma</h4>
+<p class="speaker-designation text-primary text-xs font-medium">Managing Director, KIMS</p>
+</div>
+</div>
+</div>
+<div class="bg-black rounded-lg overflow-hidden group shadow-lg">
+<div class="relative aspect-square overflow-hidden">
+<img alt="Speaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNyQ9uLbOF2YfepfxY1C_48XNGuRytj7TgyBvwc6r3FSZfkvNzxr0hhGk7HVPCBBYhH7DiHSwqKuRkgtsFKKLcWhSC-i41nNxGlsjo_jC-2mdvFV3b09PI3tYGwijSAkur0JGiPr3bsUmjF03L53djeGGEyrzV3fiXG1Hryc_MTH7qCV1ENMUy1nZif4Om8zc1Nkd9zzYNqKOmxIdgmR3PVYnAxW8xniiaSfAWaKcg39ePNPwgrOjMkT_kH0hooLxFWgRYRi1imiM"/>
+<div class="absolute bottom-0 w-full speaker-overlay bg-black/70 backdrop-blur-sm p-3 text-center border-t border-gray-800">
+<h4 class="speaker-name text-white font-semibold text-sm md:text-base">Dr.Anand Acharya</h4>
+<p class="speaker-designation text-primary text-xs font-medium">Dean & Principal, KIMS&RF</p>
+</div>
+</div>
+</div>
+<div class="bg-black rounded-lg overflow-hidden group shadow-lg">
+<div class="relative aspect-square overflow-hidden">
+<img alt="Speaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZsn-ZCK0ZaJt5TcopYG0nVpISgiDupnnfo5Dv06j_h3jHRHQTR-THBMIx1AUhsSfapsdC_qoSNn1CiULegRuLKsinF2zhU01oDOAyOq5TpjozdS_4DMv_kerFC4A3zfnPTkKCcWmojDAySb8_866iog7MJ9OhEqIBuffB6XfzJkKnT5gni5ihk0l_jdEHNJSNdJ2GAelhJnu_IE2PHi9QDbfQgp1tmk1KNnEOBDbgYiuG8Q3Z_o8dvRpbMbkG4Wn2Qc7RrFJ3RxY"/>
+<div class="absolute bottom-0 w-full speaker-overlay bg-black/70 backdrop-blur-sm p-3 text-center border-t border-gray-800">
+<h4 class="speaker-name text-white font-semibold text-sm md:text-base">Dr. Sachidhananda moorty</h4>
+<p class="speaker-designation text-primary text-xs font-medium">Organising Chairman SMARC</p>
+</div>
+</div>
+</div>
+<div class="bg-black rounded-lg overflow-hidden group shadow-lg">
+<div class="relative aspect-square overflow-hidden">
+<img alt="Speaker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvsoBpupy2ih7DM0Yrfux-MMCPB_13umQd_WPlKCeBaYYsPtOsB-Ws3c-v6Hyv4FQ_gWHa0_qBkwNlMRhtRKTNugmzef2kSlmta82QOF43W6Q8ZcE-H6IiNBza1_5colEMR44bc-MurOybvZ1LKp8WeCJADHwnVkPIyU3ye1POMuU8GqOWzXNAopHXrclhpqe_sIbnPv4vVuLR3zxtY7lv8bwnMjiGMhxnjc3cvyiOeZsY-5VDAR5JLMwdbaD1RQuxSjdYWmjiO2k"/>
+<div class="absolute bottom-0 w-full speaker-overlay bg-black/70 backdrop-blur-sm p-3 text-center border-t border-gray-800">
+<h4 class="speaker-name text-white font-semibold text-sm md:text-base">Dr. Renu Sulakhe</h4>
+<p class="speaker-designation text-primary text-xs font-medium">Workshop and Scientific Committee Incharge</p>
+</div>
+</div>
+</div>
+<div class="bg-black rounded-lg overflow-hidden group shadow-lg flex items-center justify-center relative">
+<div class="absolute inset-0 bg-gradient-to-br from-gray-800 to-black"></div>
+<div class="relative z-10 text-center p-8">
+<div class="w-24 h-24 mx-auto bg-gray-700 rounded-full flex items-center justify-center mb-4 border-2 border-primary">
+<span class="font-display font-bold text-xl text-primary">SMARC</span>
+</div>
+<h4 class="text-white font-semibold text-lg">And many more</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800" id="schedule">
+<div class="container mx-auto px-6 max-w-5xl">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Event Schedule</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Here are our events</p>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="flex justify-center mb-10 space-x-2 md:space-x-4">
+<button id="tab-workshops" class="tab-button bg-primary text-white px-6 py-2 rounded-full text-sm font-medium shadow-md transition-all" data-tab="workshops">Workshops</button>
+<button id="tab-scientific" class="tab-button bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-all" data-tab="scientific">Scientific Activities</button>
+<button id="tab-culturals" class="tab-button bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-all" data-tab="culturals">Culturals</button>
+</div>
+<div class="text-center mb-10 text-sm text-gray-500 dark:text-gray-400 italic">
+                Welcome to this year's Medical Conference, where we will engage in workshops, scientific events, and cultural activities designed to foster collaboration and innovation in the medical field.
+            </div>
+<!-- Workshops Tab Content -->
+<div id="content-workshops" class="tab-content">
+<div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100 dark:border-gray-700">
+<ul class="space-y-6">
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5 last:border-0 last:pb-0">
+<div class="flex flex-col md:flex-row md:items-start justify-between">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Registration</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Register using the Google Form - <span class="text-primary font-medium cursor-pointer">Google Form Link</span></p>
+</div>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Ophthalmology</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Cataract surgery on goat eye, Corneal foreign body removal, Fundus examination, Sclera corneal suturing. Sub conjunctival and intravitreal suturing - <span class="font-bold text-gray-800 dark:text-gray-200">₹849</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">ENT</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Otoscopy, Tracheostomy, Cricothyroidotomy, Heimlich Maneuver, Foreign body removal, Nasal bleeding management - <span class="font-bold text-gray-800 dark:text-gray-200">₹599</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">BPCS</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Heart sounds and murmurs, Lumbar puncture, Ascitic tap, Biopsy processing techniques - <span class="font-bold text-gray-800 dark:text-gray-200">₹699</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Obstetrics and Gynaecology</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">D&amp;C, IUCD insertion and removal, Normal vaginal delivery and episiotomy, Assisted breech delivery, Cervical assessment and bimanual examination - <span class="font-bold text-gray-800 dark:text-gray-200">₹899</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Basic Surgical Skills</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Gloving &amp; Gowning, Ryles Tube (On Mannequin), Foley's Catheter (On Mannequin), Suturing On Pig Skin, Wound Dressing, Abscess Drainage - <span class="font-bold text-gray-800 dark:text-gray-200">₹799</span></p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Scientific Activities Tab Content -->
+<div id="content-scientific" class="tab-content hidden">
+<div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100 dark:border-gray-700">
+<ul class="space-y-6">
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Registration</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Register using the Google Form - <span class="text-primary font-medium cursor-pointer">Google Form Link</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Research Paper Presentation</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A formal platform for sharing original research findings in the medical field at the conference. Submit using the Google Form - <span class="text-primary font-medium cursor-pointer">Google Form Link</span> - <span class="font-bold text-gray-800 dark:text-gray-200">₹49</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Research Proposal Presentation</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A structured opportunity to present proposed research projects in the medical field, outlining objectives, methodologies. Submit using the Google Form - <span class="text-primary font-medium cursor-pointer">Google Form Link</span> - <span class="font-bold text-gray-800 dark:text-gray-200">₹49</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Poster Presentation</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A visual display of research findings in the medical field, presented on a poster format that allows for concise summaries of the study's objectives. Submit using the Google Form - <span class="text-primary font-medium cursor-pointer">Google Form Link</span> - <span class="font-bold text-gray-800 dark:text-gray-200">₹49</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Case Presentation</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A detailed discussion of a specific patient case in the medical field, highlighting the clinical background, diagnosis, treatment, and outcomes. Register using the Google Form - <span class="text-primary font-medium cursor-pointer">Google Form Link</span> - <span class="font-bold text-gray-800 dark:text-gray-200">₹49</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Histology/Histopathology Rangoli</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Medical Rangoli: Where colors dance and joy blossoms with a touch of Medicine field - <span class="font-bold text-gray-800 dark:text-gray-200">Free</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Medical Quiz</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">An engaging and interactive session designed to test participants' knowledge on various medical topics - <span class="font-bold text-gray-800 dark:text-gray-200">₹99</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Med-Charades</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A fun and interactive game where participants act out medical terms, conditions, or procedures without speaking - <span class="font-bold text-gray-800 dark:text-gray-200">₹99</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Hogwarts themed Medihunt</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">An interactive and educational activity where participants solve clues related to medical concepts and practices to find hidden items - <span class="font-bold text-gray-800 dark:text-gray-200">₹149</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Science Fair</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">An event where participants showcase innovative projects and experiments related to medical science, allowing them to present their findings - <span class="font-bold text-gray-800 dark:text-gray-200">Free (for delegates)</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Medical Hackathon</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Hack Health, Heal Futures - <span class="font-bold text-gray-800 dark:text-gray-200">Free</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Medical Model</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Hack Health, Heal Futures - <span class="font-bold text-gray-800 dark:text-gray-200">₹99</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Chart</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Get informative charts - <span class="font-bold text-gray-800 dark:text-gray-200">₹49</span></p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5 last:border-0 last:pb-0">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">RTA</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1"> - <span class="font-bold text-gray-800 dark:text-gray-200">₹249</span></p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Culturals Tab Content -->
+<div id="content-culturals" class="tab-content hidden">
+<div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100 dark:border-gray-700">
+<ul class="space-y-6">
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Short Film Competition</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Unleash your creativity at our Short Film Contest, where medical innovation meets cinematic storytelling. Showcase your vision and inspire change</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Flash Mob</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Join the excitement and surprise at our Flash Mob, where spontaneous dance meets the spirit of community</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Fashion Parade</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Step into the spotlight at our Fashion Parade, where style and creativity collide on the runway</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Celebrity Night</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Experience the glitz and glamour at our Celebrity Night, where stars shine and unforgettable moments await</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Retro Dance</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Get ready to groove at our Dance Competition, where rhythm and talent take center stage! Join us for an electrifying showcase of moves</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">DJ Night</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Turn up the volume at our DJ Night, where electrifying beats and vibrant energy create an unforgettable party atmosphere!</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Musical Band</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Join us for an enchanting cultural evening where the vibrant rhythms of our musical band</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Dance Performance</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Get ready to groove at our Dance Competition, where rhythm and talent take center stage! Join us for an electrifying showcase of moves</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Reels Competition</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Create a short, engaging video that highlights innovative practices, breakthrough research</p>
+</div>
+</li>
+<li class="border-b border-gray-200 dark:border-gray-700 pb-5 last:border-0 last:pb-0">
+<div class="flex-1">
+<h4 class="font-bold text-gray-900 dark:text-white text-lg">Photography Competition</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Submit your most striking images that tell a story, evoke emotion, or showcase the beauty of life</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-background-light dark:bg-background-dark" id="venue">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Event Venue</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Event venue info and gallery</p>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="col-span-2 row-span-2 relative group overflow-hidden rounded-lg">
+<img alt="Venue Large" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_IB-symUSk8VklS0IbzRKGDg0B52xU2upWifvsBRy7u-ie7A3uSh-z4MexoYnASGUa8H0E3041Hf7f5ncEsPpBCXHkIsMXyHop_J6rSSNUYYqNa5BLBO6Aq5yqCXKkX6PqHmxVdqZp0bvZJCWkD9YV-mikxwWS56jd3opBS7PqeVHyb3C9C9LXWGyuJA-pGEmQwglgZP0MiOd4NOC7Ft4d5jdr8A9Fjl07KRNqMFwbYbhLpncbTDWtRGrVAH9qkq3Nb-uZUfPE6U"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+</div>
+<div class="relative group overflow-hidden rounded-lg h-48 md:h-auto">
+<img alt="Venue Small" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNdd4dyTWD7XLrS42pmrn2OZrlpmJ9_OzqW8k-hQrMy68mYz6r1AuTHEGpSs5m9Ezfr3OJSECwOZSGYSDvO-xcP3PoMVCjlFk0UseFC9IIpR3H-3_ZR7nPE0AW8-1aLZ_nwTjkr700YANf73rpVH8Nm2RCPeYsVD2oMenPS6e334rZYKnxvhuAp0qgaGZ-zxxOAje4QG4btvcXcUG07AXq-OF3NQeUyRg3xnLHPAskWztCtJUX4O_RbTrK-cKlgNQ0cl5fGB4Yzj0"/>
+</div>
+<div class="relative group overflow-hidden rounded-lg h-48 md:h-auto">
+<img alt="Venue Small" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOEnUIcI0wFex-T_SzUEQvPw3Skp3rI2TcH16b06FiFziJBGUBvtQb-uIeq5MHhSpNQnrH3DJD9Zbz8QrRWlIh3vmA6AmEo0N8G9UZoTm8L5vEXOnugmqz67ivOQMBmaNSv_YDi-CODJd6NMLt2X-xDorvKhaL2cm0euK0rJF5LWvGFz8HI91SAdG7y1qSfPs1uejacinRu6f3eM0yfk8gDmhXg9LP6Q11x4O2XBlMukR57FxxAWus8zoy45f0NFU0e05wVAfhZP8"/>
+</div>
+<div class="relative group overflow-hidden rounded-lg h-48 md:h-auto">
+<img alt="Venue Small" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9uKtnUJ7sa2_2OsD2jbJzNvTRqeIw4IVEc4PDOOJL5zUfT2UwbkDfyXfdDlNqu7ehrcgHK1y9xdORDO4iZWVt3v2kpebdS5np7u2Il5vEdUXF5aee2gYxA-nWcSrHjJp713QZTBzyfhAmYZeCkHz6pDDMSoAE9VgiICasOndcEOqO8AjxnZyg74ovAUV_rYp8n9EgA3h1EDuPVu_YI_dKFRln31HFwHG6lG2ZkADRhqHErkPb4FIH5PnMh-5toxJo5AiX_E99gUg"/>
+</div>
+<div class="relative group overflow-hidden rounded-lg h-48 md:h-auto">
+<img alt="Venue Small" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFuy2KZYMffOUbBsIeN0_Mt75eBz9WHlHztkb7lRpCZCTUfvCAHoXwilzII__tAun7LNmpa3u0AXQR53_oVPDxp0spxbF72B0Pt_BOKwkU1Enzl7o4uI7buv5i7IAnfhm4vPUvo1v3vaRK7-0Jc7is0tiAaYqPQv__awdTRr9UQs-TCbx8vHubfHvfC_5X8E5O_HMnTr1JOw6SX42BeWZncwjzqs8qx7kkbp3t1706l-i3QgerrQqDfWTHqfqLsEZGfdKHBQ28nZs"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white dark:bg-gray-900" id="gallery">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Gallery</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Check our gallery from Smarc2k24</p>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div id="gallery-scroll" class="flex overflow-x-auto space-x-4 pb-8 scrollbar-hide snap-x" style="scroll-behavior: smooth;">
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md">
+<img alt="Gallery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTPelH25qzlf4k1Jy2hgPqfgh9rhlUmG_yHtcQ3yTNvZjYTHnSBBvNpjoqGhtF6klS_7My6cPERbgbtbBljPkTRZ0Nr7s4Y2Lk_--zb2VWJtroV-NVTvNLciqzDyRZSPmfQyWB8xgzWQMeFNIcjozNMLlM3E3QtN1R8eZS1v5GtKLgKg1c7mLKPO_c0Vw0N7fkmxF2VzkXsSuVrW2QbbP2yBSEA3jaYGRTWQs4CRkStYGgyYVOJJoZtQ-tSTBK-tuoFmCc1s5iCOg"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md">
+<img alt="Gallery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1YuBSTZNYHva6XUfYFPMZ8v7TAxqSvuGI457yFwDuR_4xNSY4zL8gU5y1s6ctsdakn0Z8mAODSSC9xUpM66BRv7tJVVeWle1mauBnT3uDhuD0Jr9XYUp1dekB7tV6BPw2xmE0n3UkNgI98IBvkLhq7sBGZk_31Vqx4hJ5msCN9Jo9xSRb1FPjMOi2_YeWcE9_3VV8zDs7rJn4kWxc5a-eVBVgkQpFSR_AR7382OaQZqvhKY7u3D6fgwcac6tFojlgPeWWu2Qt7JE"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md ">
+<img alt="Gallery Highlight" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqf2c3qvQf7QiMTMKdFXZU_8fkxsv12wL3mWfQTToCVrxldemgF4XyULXYT19UxcwuSV2dl69aJKGxeYC3zaTW2IxIyEhDaXPvb_x6nzHm9H6DYWZjqE1VFlVEushAgzZVJcspb4Bd55hx9ThRmL2uMc-qyI_XwzlkZNKP-0ichfPmaHp4LrYIvLwFOH-F1HKastxw5kt26YxDgOm0jmehnbLL3RPIlYvJlG0IzF8lSw1hZ0SlRyGMBWGOee1JC4PN-TuTSKyCBbE"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md ">
+<img alt="Gallery Highlight" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqf2c3qvQf7QiMTMKdFXZU_8fkxsv12wL3mWfQTToCVrxldemgF4XyULXYT19UxcwuSV2dl69aJKGxeYC3zaTW2IxIyEhDaXPvb_x6nzHm9H6DYWZjqE1VFlVEushAgzZVJcspb4Bd55hx9ThRmL2uMc-qyI_XwzlkZNKP-0ichfPmaHp4LrYIvLwFOH-F1HKastxw5kt26YxDgOm0jmehnbLL3RPIlYvJlG0IzF8lSw1hZ0SlRyGMBWGOee1JC4PN-TuTSKyCBbE"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md ">
+<img alt="Gallery Highlight" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqf2c3qvQf7QiMTMKdFXZU_8fkxsv12wL3mWfQTToCVrxldemgF4XyULXYT19UxcwuSV2dl69aJKGxeYC3zaTW2IxIyEhDaXPvb_x6nzHm9H6DYWZjqE1VFlVEushAgzZVJcspb4Bd55hx9ThRmL2uMc-qyI_XwzlkZNKP-0ichfPmaHp4LrYIvLwFOH-F1HKastxw5kt26YxDgOm0jmehnbLL3RPIlYvJlG0IzF8lSw1hZ0SlRyGMBWGOee1JC4PN-TuTSKyCBbE"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md ">
+<img alt="Gallery Highlight" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqf2c3qvQf7QiMTMKdFXZU_8fkxsv12wL3mWfQTToCVrxldemgF4XyULXYT19UxcwuSV2dl69aJKGxeYC3zaTW2IxIyEhDaXPvb_x6nzHm9H6DYWZjqE1VFlVEushAgzZVJcspb4Bd55hx9ThRmL2uMc-qyI_XwzlkZNKP-0ichfPmaHp4LrYIvLwFOH-F1HKastxw5kt26YxDgOm0jmehnbLL3RPIlYvJlG0IzF8lSw1hZ0SlRyGMBWGOee1JC4PN-TuTSKyCBbE"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md">
+<img alt="Gallery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFuZuzMfCmK94F8fOsq2MfbpszMA6--MBriKlD_NHQ4eZ9YJRsdtv7cOQOR8o8I1fxv6_OqvHcFQf4rqNW7c6QpEwbkjPci3tKksswLnybI-f13RkB8hEJbaxlN74iTiCq_tFJEzJDxcMXVSrdDY0A4wo4I0sBXP-kTwsD2RiV9TBkD6yWeKqwLhQcKe2LOjuG0c3lv5E8EQ6lvu2sM1e8xgwmqXRPJR8-tiwckV60PSLFyVKJm25RjRTvjzafzEBFm_B2Ft7RVrU"/>
+</div>
+<div class="snap-center shrink-0 w-64 md:w-80 h-48 rounded-lg overflow-hidden shadow-md">
+<img alt="Gallery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH7ZRi2YA4S8V8IT2E58XjRIGa0FDK6gVmHJ-cO76iKQPynb5l7b216Es3hnEDQwQ2DmU1jRsdsXFCBYdoaDvxZ7S5jZz3RLaxmiXNVBFyavEOlxV9Bd9G8QXYpz0j5CpPgza3oCvHSawmnLR_7Jqdr_gGDye9b-UM7PEa1ozn0eQjsZifOpStFJsBTBEoBNduh6fizohApvbcoTAmFe4svc6IvSV79ZssxXM5zRnfZbPObtCxIZhSBzcTZBrzucNXIwNuf7NdxZU"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-background-light dark:bg-background-dark" id="sponsors">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Sponsors</h2>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">STRIDER</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">runtastic</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">EditShare</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">InFocus</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">gategroup</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">CADENT</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">ceph</span>
+</div>
+<div class="flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+<span class="text-xl font-bold font-display text-gray-800 dark:text-white">Alitalia</span>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white dark:bg-gray-900">
+<div class="container mx-auto px-6 max-w-3xl">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">F.A.Q</h2>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="space-y-4">
+<details class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+<summary class="flex justify-between items-center font-medium text-gray-900 dark:text-white list-none">
+<span>What are the dates of the medical workshop?</span>
+<span class="material-icons">expand_more</span>
+</summary>
+<p class="text-gray-600 dark:text-gray-400 mt-3 text-sm">
+                        The workshop will be held from June 19th to June 21st, 2025.
+                    </p>
+</details>
+<details class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+<summary class="flex justify-between items-center font-medium text-gray-900 dark:text-white list-none">
+<span>What types of events can I expect at the medical workshop?</span>
+<span class="material-icons">expand_more</span>
+</summary>
+<p class="text-gray-600 dark:text-gray-400 mt-3 text-sm">
+                        Expect a mix of workshops, scientific paper presentations, keynote speeches, and cultural events.
+                    </p>
+</details>
+<details class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+<summary class="flex justify-between items-center font-medium text-gray-900 dark:text-white list-none">
+<span>How can I get more information about the workshop schedule?</span>
+<span class="material-icons">expand_more</span>
+</summary>
+<p class="text-gray-600 dark:text-gray-400 mt-3 text-sm">
+                       The detailed schedule is available on the 'Schedule' section of this website.
+                    </p>
+</details>
+<details class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+<summary class="flex justify-between items-center font-medium text-gray-900 dark:text-white list-none">
+<span>Are there any opportunities for networking at the medical workshop?</span>
+<span class="material-icons">expand_more</span>
+</summary>
+<p class="text-gray-600 dark:text-gray-400 mt-3 text-sm">
+                        Yes, there will be designated networking sessions and social events.
+                    </p>
+</details>
+</div>
+</div>
+</section>
+<section class="py-20 bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800" id="register">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Basic Delegate Registration</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Register yourself for Experiencing an wonderful Smarc2k25</p>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-center border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
+<h3 class="text-gray-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">Undergrads</h3>
+<div class="text-5xl font-display font-bold text-gray-900 dark:text-white mb-2">₹1099</div>
+<button class="bg-primary text-white text-xs uppercase font-bold px-8 py-2 rounded-full mt-4 mb-8 shadow-md hover:bg-red-600 transition-colors" onclick="window.open('https://forms.gle/YOUR_FORM_ID', '_blank')">Register</button>
+<div class="border-t border-gray-100 dark:border-gray-700 pt-8 mt-2">
+<h4 class="text-gray-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">Scientific Activities Registration</h4>
+<button class="bg-primary text-white text-xs uppercase font-bold px-8 py-2 rounded-full shadow-md hover:bg-red-600 transition-colors" onclick="window.open('https://forms.gle/YOUR_FORM_ID', '_blank')">Register</button>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-center border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
+<h3 class="text-gray-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">Postgrads/Doctors</h3>
+<div class="text-5xl font-display font-bold text-gray-900 dark:text-white mb-2">₹2499</div>
+<button class="bg-primary text-white text-xs uppercase font-bold px-8 py-2 rounded-full mt-4 mb-8 shadow-md hover:bg-red-600 transition-colors" onclick="window.open('https://forms.gle/YOUR_FORM_ID', '_blank')">Register</button>
+<div class="border-t border-gray-100 dark:border-gray-700 pt-8 mt-2">
+<h4 class="text-gray-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">Accomodation Booking</h4>
+<button class="bg-primary text-white text-xs uppercase font-bold px-8 py-2 rounded-full shadow-md hover:bg-red-600 transition-colors" onclick="window.open('https://forms.gle/YOUR_FORM_ID', '_blank')">Book Now</button>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 text-center border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow flex flex-col justify-center">
+<h3 class="text-gray-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase mb-4">Workshop Registration</h3>
+<div class="text-gray-900 dark:text-white mb-6">Access to specific hands-on workshops and masterclasses.</div>
+<div>
+<button class="bg-primary text-white text-xs uppercase font-bold px-8 py-2 rounded-full shadow-md hover:bg-red-600 transition-colors" onclick="window.open('https://forms.gle/YOUR_FORM_ID', '_blank')">Register</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white dark:bg-gray-900" id="contact">
+<div class="container mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2 uppercase">Contact Us</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Please find information to contact us directly.</p>
+<div class="w-12 h-1 bg-primary mx-auto rounded"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 text-center">
+<div class="p-6">
+<div class="text-primary mb-4 flex justify-center"><span class="material-icons text-4xl">location_on</span></div>
+<h4 class="font-bold text-gray-900 dark:text-white uppercase mb-2">Address</h4>
+<p class="text-gray-600 dark:text-gray-400 text-sm">KIMS, Amalapuram, 533201, Andhra Pradesh</p>
+</div>
+<div class="p-6 border-l border-r border-gray-100 dark:border-gray-800">
+<div class="text-primary mb-4 flex justify-center"><span class="material-icons text-4xl">phone</span></div>
+<h4 class="font-bold text-gray-900 dark:text-white uppercase mb-2">Phone Number</h4>
+<p class="text-gray-600 dark:text-gray-400 text-sm">V Pramod Sriram (Organising Secretary) - 7075282828</p>
+<p class="text-gray-600 dark:text-gray-400 text-sm">V Vivek (Workshop Head) - 9337175403</p>
+</div>
+<div class="p-6">
+<div class="text-primary mb-4 flex justify-center"><span class="material-icons text-4xl">email</span></div>
+<h4 class="font-bold text-gray-900 dark:text-white uppercase mb-2">Email</h4>
+<p class="text-blue-500 text-sm">Smarc2k25@gmail.com</p>
+</div>
+</div>
+<div class="mt-12 text-center">
+<div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg inline-block text-sm text-gray-600 dark:text-gray-300">
+<p><strong>Additional Contacts:</strong></p>
+<p class="mt-2">R. Chalama Reddy (Joint Secretary) - 7013230402</p>
+<p>Reet (Scientific Head) - 8240098422</p>
+<p>Rachita (Scientific Head) - 9337175400</p>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-dark-blue dark:bg-black text-white pt-16 pb-8 border-t border-gray-800">
+<div class="container mx-auto px-6 grid md:grid-cols-4 gap-8 mb-12">
+<div class="col-span-1 md:col-span-2">
+<div class="bg-white p-1 rounded inline-block mb-4">
+<span class="text-primary font-bold font-display px-1">SMARC 2K25</span>
+</div>
+<p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                    The Southern Medicos Annual Research Conference is a comprehensive event that brings together medical professionals, researchers, and students to share knowledge, showcase innovations, and collaborate on the latest advancements in the medical field.
+                </p>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase mb-4">Useful Links</h4>
+<ul class="space-y-2 text-sm text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">&gt; Home</a></li>
+<li><a class="hover:text-primary transition-colors" href="#about">&gt; About</a></li>
+<li><a class="hover:text-primary transition-colors" href="#schedule">&gt; Schedule</a></li>
+<li><a class="hover:text-primary transition-colors" href="#register">&gt; Registration</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold uppercase mb-4">Contact Us</h4>
+<p class="text-gray-400 text-sm mb-2">KIMS, Chaitanya HealthCity</p>
+<p class="text-gray-400 text-sm mb-2">Amalapuram, 533201</p>
+<p class="text-gray-400 text-sm mb-4">Andhra Pradesh</p>
+<p class="text-gray-400 text-sm mb-1"><span class="font-bold text-white">Phone:</span> 7075282828</p>
+<p class="text-gray-400 text-sm mb-4"><span class="font-bold text-white">Email:</span> Smarc2k25@gmail.com</p>
+<div class="flex space-x-3 mt-4">
+<a class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors" href="#"><i class="material-icons text-sm">facebook</i></a>
+<a class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors" href="#"><i class="material-icons text-sm">smart_display</i></a> 
+<a class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors" href="#"><i class="material-icons text-sm">public</i></a>
+</div>
+</div>
+</div>
+<div class="container mx-auto px-6 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+<p>© Copyright <strong class="text-white">TheEvent</strong>. All Rights Reserved</p>
+<p class="mt-2 md:mt-0">Designed by <span class="text-primary">BootstrapMade</span></p>
+</div>
+</footer>
+<a class="fixed bottom-6 right-6 bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-red-600 transition-colors z-40" href="#">
+<span class="material-icons">keyboard_arrow_up</span>
+</a>
+
+<!-- Video Modal -->
+<div id="videoModal" class="video-modal">
+<button class="video-modal-close" onclick="closeVideoModal()">✕</button>
+<div class="video-modal-wrapper">
+<div class="video-modal-content">
+<iframe id="videoFrame" width="100%" height="100%" src="https://www.youtube.com/embed/ASF5YBMY_oc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+<script>
+    // Video Modal Functions
+    function openVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        // Auto-play video by reloading src with autoplay parameter
+        videoFrame.src = videoFrame.src.includes('?') ? videoFrame.src + '&autoplay=1' : videoFrame.src + '?autoplay=1';
+    }
+    
+    function closeVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        // Pause video by removing autoplay and resetting src
+        videoFrame.src = videoFrame.src.replace('&autoplay=1', '').replace('?autoplay=1', '');
+    }
+    
+    // Close modal when clicking outside
+    document.getElementById('videoModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeVideoModal();
+        }
+    });
+    
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeVideoModal();
+        }
+    });
+
+    // Smooth scroll with offset for fixed navbar
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            
+            // Skip if it's just "#" (back to top)
+            if (href === '#') {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                return;
+            }
+            
+            // Find the target element
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                
+                // Calculate offset (navbar height + some padding)
+                const navbar = document.querySelector('nav');
+                const navbarHeight = navbar ? navbar.offsetHeight : 0;
+                const offset = navbarHeight + 20; // 20px extra padding
+                
+                // Get target position
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                
+                // Scroll to target with offset
+                window.scrollTo({
+                    top: targetPosition - offset,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Tab switching functionality for Schedule section
+    (function() {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Remove active state from all buttons
+            tabButtons.forEach(button => {
+                button.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                button.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
+            });
+
+            // Show selected tab content
+            const selectedContent = document.getElementById(`content-${tabName}`);
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+
+            // Add active state to clicked button
+            const clickedButton = document.getElementById(`tab-${tabName}`);
+            if (clickedButton) {
+                clickedButton.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
+                clickedButton.classList.add('bg-primary', 'text-white', 'shadow-md');
+            }
+        }
+
+        // Add click event listeners to all tab buttons
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.getAttribute('data-tab');
+                switchTab(tabName);
+            });
+        });
+    })();
+
+    (function() {
+    const galleryScroll = document.getElementById('gallery-scroll');
+    if (!galleryScroll) return;
+
+    // --- CONFIGURATION ---
+    const scrollDuration = 1000; // 1 second smooth slide
+    const scrollInterval = 2500; // 2.5s pause between scrolls
+    let scrollTimer = null;
+    let originalSetWidth = 0; // We will calculate this precisely
+    let itemWidth = 0;
+
+    // --- 1. ROBUST SETUP & CLONING ---
+    function setupInfiniteLoop() {
+        // Prevent running twice
+        if (galleryScroll.getAttribute('data-infinite-setup') === 'true') return;
+
+        const items = Array.from(galleryScroll.children);
+        if (items.length === 0) return;
+
+        // Calculate the width of one item (including gap)
+        // We assume all items are same size. 
+        // If there's a gap (like gap: 16px), we try to estimate it from the second item's offset
+        const first = items[0];
+        const second = items[1];
+        if (second) {
+            itemWidth = second.offsetLeft - first.offsetLeft;
+        } else {
+            itemWidth = first.offsetWidth + 16; // Fallback
+        }
+
+        // Calculate the total width of the ORIGINAL set more accurately
+        const lastItem = items[items.length - 1];
+        originalSetWidth = lastItem.offsetLeft + lastItem.offsetWidth - items[0].offsetLeft;
+
+        // Clone ALL items and append them to the end
+        // This creates [Set A][Set B] for seamless infinite loop
+        items.forEach(item => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true'); // Accessibility good practice
+            galleryScroll.appendChild(clone);
+        });
+
+        // Ensure we start at position 0
+        galleryScroll.scrollLeft = 0;
+        
+        galleryScroll.setAttribute('data-infinite-setup', 'true');
+    }
+
+    // --- 2. SMOOTH EASING (Cubic) ---
+    function easeInOutCubic(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    function smoothScrollTo(element, target, duration) {
+        return new Promise((resolve) => {
+            const start = element.scrollLeft;
+            const distance = target - start;
+            let startTime = null;
+
+            function animation(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+                const progress = Math.min(timeElapsed / duration, 1);
+                
+                element.scrollLeft = start + distance * easeInOutCubic(progress);
+
+                if (timeElapsed < duration) {
+                    requestAnimationFrame(animation);
+                } else {
+                    element.scrollLeft = target;
+                    resolve();
+                }
+            }
+            requestAnimationFrame(animation);
+        });
+    }
+
+    async function autoScroll() {
+        // Get current scroll position
+        let currentPos = galleryScroll.scrollLeft;
+        
+        // 1. If we're in the cloned set (Set B), reset to equivalent position in original set (Set A)
+        // This happens instantly without animation to create seamless loop
+        if (currentPos >= originalSetWidth) {
+            currentPos = currentPos - originalSetWidth;
+            galleryScroll.scrollLeft = currentPos;
+        }
+
+        // 2. Calculate next target position
+        // Align to nearest item to prevent pixel drift
+        const currentAligned = Math.round(currentPos / itemWidth) * itemWidth;
+        let nextTarget = currentAligned + itemWidth;
+
+        // 3. Animate to next target with 1 second smooth transition
+        await smoothScrollTo(galleryScroll, nextTarget, scrollDuration);
+        
+        // 4. After animation completes, check if we've scrolled into cloned set
+        // If so, instantly reset to equivalent position in original set (seamless loop)
+        if (galleryScroll.scrollLeft >= originalSetWidth) {
+            galleryScroll.scrollLeft = galleryScroll.scrollLeft - originalSetWidth;
+        }
+    }
+
+    function startAutoScroll() {
+        if (scrollTimer) clearInterval(scrollTimer);
+        scrollTimer = setInterval(autoScroll, scrollInterval);
+    }
+
+    // --- INITIALIZATION ---
+    // Wait for images to load so width calculations are correct
+    window.addEventListener('load', () => {
+        setupInfiniteLoop();
+        setTimeout(startAutoScroll, 1000);
+    });
+
+    // Fallback if window.load already fired
+    if (document.readyState === 'complete') {
+        setupInfiniteLoop();
+        setTimeout(startAutoScroll, 1000);
+    }
+
+    // --- INTERACTION HANDLING ---
+    // Pause on hover
+    galleryScroll.addEventListener('mouseenter', () => clearInterval(scrollTimer));
+    galleryScroll.addEventListener('touchstart', () => clearInterval(scrollTimer));
+
+    // Resume on leave
+    galleryScroll.addEventListener('mouseleave', startAutoScroll);
+    galleryScroll.addEventListener('touchend', () => setTimeout(startAutoScroll, 2000));
+    
+})();
+</script>
+
+</body></html>
